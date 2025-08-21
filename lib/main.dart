@@ -25,9 +25,10 @@ class PlantsBook extends StatelessWidget {
       body: Container(
         decoration: const BoxDecoration(color: Colors.black26),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _buildImageRow('image1.jpg', 'image1.jpg'),
-            _buildImageRow('image1.jpg', 'image1.jpg'), // 👈 puedes repetir o usar más imágenes
+            _buildImageRow('image1.jpg', 'image2.jpg'),
+            _buildImageRow('image3.jpg', 'image1.jpg'),
           ],
         ),
       ),
@@ -37,6 +38,7 @@ class PlantsBook extends StatelessWidget {
   // fila con dos imágenes decoradas
   Widget _buildImageRow(String img1, String img2) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildDecoratedImage(img1),
         _buildDecoratedImage(img2),
@@ -44,18 +46,20 @@ class PlantsBook extends StatelessWidget {
     );
   }
 
-  // imagen con borde y margen
+  // imagen con borde, margen y tamaño fijo
   Widget _buildDecoratedImage(String imgName) {
-    return Expanded(
-      child: Container(
-        margin: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          border: Border.all(width: 2, color: Colors.black38),
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
-        ),
+    return Container(
+      width: 100, 
+      height: 100, 
+      margin: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        border: Border.all(width: 2, color: Colors.black38),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
         child: Image.asset('images/$imgName', fit: BoxFit.cover),
       ),
     );
   }
 }
-
